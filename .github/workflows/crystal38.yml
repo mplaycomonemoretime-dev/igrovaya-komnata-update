@@ -1,0 +1,100 @@
+name: Verify update and publish 1.0.38
+on:
+  push:
+    branches: [stage/lotus38]
+    paths: ['.github/workflows/crystal38.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /crystal38.b64
+            /README.md
+            /version.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Assemble complete compatible update with licensed new soundtrack
+        run: |
+          set -eux
+          python -m pip install bsdiff4 imageio-ffmpeg mutagen
+          curl --retry 3 -fLsS 'https://raw.githubusercontent.com/mplaycomonemoretime-dev/igrovaya-komnata-update/97d21ca037cc1a0933d6e09977b7c0c8b6c45a3f/Encore-1.0.37.zip' -o /tmp/base37.zip
+          echo 'b9d1a9da5556e7c831064e095c6f3ad7df0d890da96564d8c8fd3944055dab91  /tmp/base37.zip' | sha256sum --check
+          python - <<'PY'
+          import zipfile,pathlib,hashlib,base64,bsdiff4,subprocess,urllib.parse,html,imageio_ffmpeg
+          from mutagen.oggvorbis import OggVorbis
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          patch=base64.b64decode(pathlib.Path('crystal38.b64').read_text())
+          assert sha(patch)=='a450d8e2daccf2bf72c49f657a09a46739f097e84b831f8a2d712bc339bf52f1'
+          with zipfile.ZipFile('/tmp/base37.zip') as a, zipfile.ZipFile('/tmp/Encore-1.0.38.zip','w',zipfile.ZIP_DEFLATED) as b:
+              assert a.testzip() is None
+              credits=next(n for n in a.namelist() if n.endswith('/Music32/MusicCredits.html'))
+              old=a.read(credits).decode('utf-8')
+              candidates=[('Chill Wave','USUAN1600048'),('Disco Lounge','USUAN1100602'),('BossaBossa','USUAN1600055')]
+              chosen=None
+              for name,isrc in candidates:
+                  if name.lower() in old.lower() or isrc.lower() in old.lower():continue
+                  url='https://incompetech.com/music/royalty-free/mp3-royaltyfree/'+urllib.parse.quote(name)+'.mp3'
+                  if subprocess.call(['curl','--retry','2','-fLsS','--max-time','35',url,'-o','/tmp/new.mp3']):continue
+                  if subprocess.call([imageio_ffmpeg.get_ffmpeg_exe(),'-hide_banner','-loglevel','error','-y','-i','/tmp/new.mp3','-vn','-c:a','libvorbis','-q:a','4','-ar','44100','-ac','2','/tmp/crystal.ogg']):continue
+                  seconds=OggVorbis('/tmp/crystal.ogg').info.length
+                  if seconds<100:continue
+                  chosen=(name,isrc,seconds);break
+              assert chosen,'Need additional licensed music'
+              name,isrc,seconds=chosen
+              print('New music:',name,seconds,'seconds, CC BY 4.0')
+              newaudio=pathlib.Path('/tmp/crystal.ogg').read_bytes()
+              assert newaudio.startswith(b'OggS')
+              assert sha(newaudio) not in {sha(a.read(n)) for n in a.namelist() if '/Music32/' in n and n.endswith('.ogg')}
+              extra='<p>Кристальный поток — '+html.escape(name)+' by Kevin MacLeod (incompetech.com). Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="https://incompetech.com/music/royalty-free/index.html?isrc='+isrc+'">Source</a>. MP3 converted to Ogg Vorbis.</p>'
+              if '</body>' in old:old=old.replace('</body>',extra+'</body>')
+              else:old+=extra
+              for n in a.namelist():
+                  data=a.read(n)
+                  if n.endswith('/Managed/Assembly-CSharp.dll'):
+                      assert sha(data)=='347df7f956bae58d11466bf46e0c19d043bd0a27971a4f923e967aee1b71c17c'
+                      data=bsdiff4.patch(data,patch)
+                      assert sha(data)=='0f2267336c0919b7882f2af8f1e978ba39cb48bb94ae6748a45bc407389718db'
+                  elif n.endswith('/Music32/crystal_stream.ogg'):data=newaudio
+                  elif n==credits:data=old.encode('utf-8')
+                  b.writestr(n,data)
+
+          with zipfile.ZipFile('/tmp/base37.zip') as a,zipfile.ZipFile('/tmp/Encore-1.0.38.zip') as b:
+              assert b.testzip() is None
+              assert len([n for n in b.namelist() if '/English33/' in n and n.endswith('.ogg')])==506
+              assert len([n for n in b.namelist() if '/Music32/' in n and n.endswith('.ogg')])==61
+              for n in a.namelist():
+                  if n!=credits and not n.endswith(('/Managed/Assembly-CSharp.dll','/Music32/crystal_stream.ogg')):
+                      assert a.getinfo(n).CRC==b.getinfo(n).CRC,n
+          PY
+      - name: Publish after all checks
+        run: |
+          set -eux
+          git fetch origin main
+          test "$(git rev-parse FETCH_HEAD)" = '97d21ca037cc1a0933d6e09977b7c0c8b6c45a3f'
+          git checkout -B publish38 FETCH_HEAD
+          cp /tmp/Encore-1.0.38.zip .
+          python - <<'PY'
+          import pathlib,json,hashlib
+          p=pathlib.Path('Encore-1.0.38.zip')
+          m=json.loads(pathlib.Path('version.json').read_text())
+          assert m['version']=='1.0.37'
+          m.update(version='1.0.38',zip=p.name,size=p.stat().st_size,sha256=hashlib.sha256(p.read_bytes()).hexdigest(),notes='Кристальный поток — ночной сад, объёмная дорожка и шары, новые эффекты и музыка. Кнопка выхода в играх панели. В кидалке и тире угол экрана больше не служит выходом.')
+          pathlib.Path('version.json').write_text(json.dumps(m,ensure_ascii=False,indent=2)+'\n')
+          r=pathlib.Path('README.md')
+          old=r.read_text()
+          old=old.replace('# Игровая комната · 1.0.37 для Windows','# Игровая комната · 1.0.38 для Windows\n\n**Обновление 1.0.38** — «Кристальный поток» в 3D с новой музыкой и кнопка выхода в играх интерактивной панели. [Архив 1.0.38](https://raw.githubusercontent.com/mplaycomonemoretime-dev/igrovaya-komnata-update/main/Encore-1.0.38.zip).',1).replace('установите 1.0.37','установите 1.0.38').replace('с 1.0.11 по 1.0.36','с 1.0.11 по 1.0.37').replace('[обновление 1.0.37](https://raw.githubusercontent.com/mplaycomonemoretime-dev/igrovaya-komnata-update/main/Encore-1.0.37.zip)','[обновление 1.0.38](https://raw.githubusercontent.com/mplaycomonemoretime-dev/igrovaya-komnata-update/main/Encore-1.0.38.zip)').replace('b9d1a9da5556e7c831064e095c6f3ad7df0d890da96564d8c8fd3944055dab91',m['sha256'])
+          r.write_text(old)
+          PY
+          cat version.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --sparse -f Encore-1.0.38.zip README.md version.json
+          git commit -m 'Publish tested Crystal Stream update 1.0.38'
+          git push origin HEAD:refs/heads/main
