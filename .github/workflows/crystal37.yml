@@ -23,11 +23,12 @@ jobs:
       - name: Assemble complete compatible update with licensed new soundtrack
         run: |
           set -eux
-          python -m pip install bsdiff4
+          python -m pip install bsdiff4 imageio-ffmpeg mutagen
           curl --retry 3 -fLsS 'https://raw.githubusercontent.com/mplaycomonemoretime-dev/igrovaya-komnata-update/6ad3e6920f008003d8778b0cc2fb7e0d112e6b4b/Encore-1.0.36.zip' -o /tmp/base37.zip
           echo 'd9538675e7f0dc86d8ed755c08582887b622991c323c130f5127683034043b31  /tmp/base37.zip' | sha256sum --check
           python - <<'PY'
-          import zipfile,pathlib,hashlib,base64,bsdiff4,subprocess,urllib.parse,html
+          import zipfile,pathlib,hashlib,base64,bsdiff4,subprocess,urllib.parse,html,imageio_ffmpeg
+          from mutagen.oggvorbis import OggVorbis
           sha=lambda b:hashlib.sha256(b).hexdigest()
           patch=base64.b64decode(pathlib.Path('crystal37.b64').read_text())
           assert sha(patch)=='4a6eb02181c3df891aa9788a0d61127567511eccdc1ec7c386e170a26b661ec4'
@@ -41,8 +42,8 @@ jobs:
                   if name.lower() in old.lower() or isrc.lower() in old.lower():continue
                   url='https://incompetech.com/music/royalty-free/mp3-royaltyfree/'+urllib.parse.quote(name)+'.mp3'
                   if subprocess.call(['curl','--retry','2','-fLsS','--max-time','35',url,'-o','/tmp/new.mp3']):continue
-                  if subprocess.call(['ffmpeg','-hide_banner','-loglevel','error','-y','-i','/tmp/new.mp3','-vn','-c:a','libvorbis','-q:a','4','-ar','44100','-ac','2','/tmp/crystal.ogg']):continue
-                  seconds=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','default=noprint_wrappers=1:nokey=1','/tmp/crystal.ogg']))
+                  if subprocess.call([imageio_ffmpeg.get_ffmpeg_exe(),'-hide_banner','-loglevel','error','-y','-i','/tmp/new.mp3','-vn','-c:a','libvorbis','-q:a','4','-ar','44100','-ac','2','/tmp/crystal.ogg']):continue
+                  seconds=OggVorbis('/tmp/crystal.ogg').info.length
                   if seconds<100:continue
                   chosen=(name,isrc,seconds);break
               assert chosen,'Need additional licensed music'
