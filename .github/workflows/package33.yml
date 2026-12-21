@@ -1,0 +1,54 @@
+name: Stage full verified 1.0.33
+on:
+  push:
+    branches: [stage/encore-1.0.33]
+    paths: ['.github/workflows/package33.yml']
+permissions:
+  contents: write
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /parts33/
+          sparse-checkout-cone-mode: false
+      - run: |
+          set -eux
+          cat parts33/part-* > /tmp/managed33.zip
+          echo 'd1bd9726920c9184b860e17f7dd84d4e69a3cfb13a2b9707c3edc21fafbae384  /tmp/managed33.zip' | sha256sum --check
+          base=https://raw.githubusercontent.com/mplaycomonemoretime-dev/igrovaya-komnata-update
+          curl --retry 3 -fLsS "$base/2a23d08a1f330031b0675502e3c1465707e9c4b7/Encore-1.0.32.zip" -o /tmp/base33.zip
+          echo '814f52c54e0242d374bb87a405de1a219dd60d9e82333cdb0fc7d3d2c87e28b4  /tmp/base33.zip' | sha256sum --check
+          for i in $(seq 1 80); do
+            if curl -fLsS "$base/stage/english-1.0.33/english33.zip" -o /tmp/english33.zip; then break; fi
+            sleep 10
+          done
+          test -s /tmp/english33.zip
+          python - <<'PY'
+          import zipfile, pathlib, hashlib, json
+          p=pathlib.Path('Encore-1.0.33.zip')
+          with zipfile.ZipFile('/tmp/base33.zip') as a, zipfile.ZipFile('/tmp/managed33.zip') as m, zipfile.ZipFile('/tmp/english33.zip') as e, zipfile.ZipFile(p,'w',zipfile.ZIP_DEFLATED) as b:
+              assert a.testzip() is None and m.testzip() is None and e.testzip() is None
+              assert len([n for n in e.namelist() if n.endswith('.ogg')]) == 506
+              for n in a.namelist():
+                  if '/English32/' in n: continue
+                  b.writestr(n,m.read('Assembly-CSharp.dll') if n.endswith('/Managed/Assembly-CSharp.dll') else a.read(n))
+              for n in e.namelist():
+                  assert n.startswith('StenaKidalka_Data/StreamingAssets/English33/')
+                  b.writestr(n,e.read(n))
+          with zipfile.ZipFile(p) as b:
+              assert b.testzip() is None
+              assert len([n for n in b.namelist() if '/English33/' in n and n.endswith('.ogg')])==506
+          content=p.read_bytes()
+          blob=hashlib.sha1(b'blob '+str(len(content)).encode()+b'\0'+content).hexdigest()
+          pathlib.Path('release-meta33.json').write_text(json.dumps({'size':len(content),'sha256':hashlib.sha256(content).hexdigest(),'blob':blob}))
+          PY
+          cat release-meta33.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --sparse -f Encore-1.0.33.zip release-meta33.json
+          git commit -m 'Stage validated 1.0.33 full update'
+          git push origin HEAD:refs/heads/stage/encore-1.0.33
