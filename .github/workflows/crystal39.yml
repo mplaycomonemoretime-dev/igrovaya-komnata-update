@@ -1,0 +1,77 @@
+name: Verify update and publish 1.0.39
+on:
+  push:
+    branches: [stage/iris39]
+    paths: ['.github/workflows/crystal39.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /crystal39.b64
+            /README.md
+            /version.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Assemble complete compatible update with orbit and iris gate
+        run: |
+          set -eux
+          python -m pip install bsdiff4 imageio-ffmpeg mutagen
+          curl --retry 3 -fLsS 'https://raw.githubusercontent.com/mplaycomonemoretime-dev/igrovaya-komnata-update/80ea82616161ef2c02fe7fd7d3c1bbaa0d5fd74f/Encore-1.0.38.zip' -o /tmp/base37.zip
+          echo '1e6167688c90cdc49433728de3365cf3dcdae68cfa91a6b7b33690c0c75ea42d  /tmp/base37.zip' | sha256sum --check
+          python - <<'PY'
+          import zipfile,pathlib,hashlib,base64,bsdiff4,subprocess,urllib.parse,html,imageio_ffmpeg
+          from mutagen.oggvorbis import OggVorbis
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          patch=base64.b64decode(pathlib.Path('crystal39.b64').read_text())
+          assert sha(patch)=='6b7d2239be0c5069c645329e020e1f3593631583ad4f78510acce37f69c702a7'
+          with zipfile.ZipFile('/tmp/base37.zip') as a, zipfile.ZipFile('/tmp/Encore-1.0.39.zip','w',zipfile.ZIP_DEFLATED) as b:
+              assert a.testzip() is None
+              for n in a.namelist():
+                  data=a.read(n)
+                  if n.endswith('/Managed/Assembly-CSharp.dll'):
+                      assert sha(data)=='0f2267336c0919b7882f2af8f1e978ba39cb48bb94ae6748a45bc407389718db'
+                      data=bsdiff4.patch(data,patch)
+                      assert sha(data)=='78c3355f21a4a7824b16432bbf7141788efdb2a97f791814a7ad0923e5fdbdf0'
+                  b.writestr(n,data)
+
+          with zipfile.ZipFile('/tmp/base37.zip') as a,zipfile.ZipFile('/tmp/Encore-1.0.39.zip') as b:
+              assert b.testzip() is None
+              assert len([n for n in b.namelist() if '/English33/' in n and n.endswith('.ogg')])==506
+              assert len([n for n in b.namelist() if '/Music32/' in n and n.endswith('.ogg')])==61
+              for n in a.namelist():
+                  if not n.endswith('/Managed/Assembly-CSharp.dll'):
+                      assert a.getinfo(n).CRC==b.getinfo(n).CRC,n
+          PY
+      - name: Publish after all checks
+        run: |
+          set -eux
+          git fetch origin main
+          test "$(git rev-parse FETCH_HEAD)" = '80ea82616161ef2c02fe7fd7d3c1bbaa0d5fd74f'
+          git checkout -B publish38 FETCH_HEAD
+          cp /tmp/Encore-1.0.39.zip .
+          python - <<'PY'
+          import pathlib,json,hashlib
+          p=pathlib.Path('Encore-1.0.39.zip')
+          m=json.loads(pathlib.Path('version.json').read_text())
+          assert m['version']=='1.0.38'
+          m.update(version='1.0.39',zip=p.name,size=p.stat().st_size,sha256=hashlib.sha256(p.read_bytes()).hexdigest(),notes='Кристальный поток — лотос в центре, круговая трасса, поворот за курсором, линия прицела, анимированная лунка и новые звуки.')
+          pathlib.Path('version.json').write_text(json.dumps(m,ensure_ascii=False,indent=2)+'\n')
+          r=pathlib.Path('README.md')
+          old=r.read_text()
+          old=old.replace('# Игровая комната · 1.0.38 для Windows','# Игровая комната · 1.0.39 для Windows\n\n**Обновление 1.0.39** — «Кристальный поток» с круговой трассой, центральным лотосом и новым прицелом. [Архив 1.0.39](https://raw.githubusercontent.com/mplaycomonemoretime-dev/igrovaya-komnata-update/main/Encore-1.0.39.zip).',1).replace('установите 1.0.38','установите 1.0.39').replace('с 1.0.11 по 1.0.37','с 1.0.11 по 1.0.38').replace('[обновление 1.0.38](https://raw.githubusercontent.com/mplaycomonemoretime-dev/igrovaya-komnata-update/main/Encore-1.0.38.zip)','[обновление 1.0.39](https://raw.githubusercontent.com/mplaycomonemoretime-dev/igrovaya-komnata-update/main/Encore-1.0.39.zip)').replace('1e6167688c90cdc49433728de3365cf3dcdae68cfa91a6b7b33690c0c75ea42d',m['sha256'])
+          r.write_text(old)
+          PY
+          cat version.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --sparse -f Encore-1.0.39.zip README.md version.json
+          git commit -m 'Publish tested Crystal Stream update 1.0.39'
+          git push origin HEAD:refs/heads/main
