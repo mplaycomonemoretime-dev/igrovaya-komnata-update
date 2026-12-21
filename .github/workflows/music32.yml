@@ -1,0 +1,27 @@
+name: Download and verify licensed music 1.0.32
+on:
+  push:
+    branches: [stage/encore-1.0.32]
+    paths: ['.github/workflows/music32.yml']
+permissions:
+  contents: write
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /music32-tracks.json
+            /build_music32.py
+          sparse-checkout-cone-mode: false
+      - run: |
+          set -eux
+          python build_music32.py
+          unzip -tq music32.zip
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --sparse -f music32.zip
+          git commit -m '60 лицензированных полноформатных записей'
+          git push origin HEAD:refs/heads/stage/encore-1.0.32
