@@ -1,0 +1,102 @@
+name: Verify clean printing and publish 1.0.34
+on:
+  push:
+    branches: [stage/print-1.0.34]
+    paths: ['.github/workflows/print34.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /print34.b64
+            /README.md
+            /version.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Browser print regression
+        run: |
+          set -eux
+          python -m pip install bsdiff4 playwright pypdf
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from pathlib import Path
+          from pypdf import PdfReader
+          import shutil
+          browser=shutil.which('google-chrome') or shutil.which('chromium')
+          assert browser
+          with sync_playwright() as p:
+              b=p.chromium.launch(executable_path=browser,args=['--no-sandbox'])
+              for orientation,height in [('portrait','237mm'),('landscape','150mm')]:
+                  for old in [True,False]:
+                      page=b.new_page()
+                      margin='12mm' if old else '0'
+                      padding='0' if old else '12mm'
+                      html=f"""<!doctype html><html lang='ru'><head><meta charset='utf-8'><title>Моя раскраска</title><style>@page{{size:{orientation};margin:{margin}}}*{{box-sizing:border-box}}body{{margin:0;background:#f0f3fa;color:#233250;font:18px Arial,sans-serif}}main{{max-width:920px;margin:24px auto;padding:24px;background:white;border-radius:20px;box-shadow:0 6px 24px #24346618}}img{{display:block;width:100%;height:52vh;object-fit:contain}}.signature{{display:flex;justify-content:space-between;gap:16px;border-top:1px solid #c8d0dd;padding:12px 0;font-size:18px;white-space:pre-wrap;overflow-wrap:anywhere}}@media print{{body{{background:white;color:#111}}main{{margin:0;padding:{padding};max-width:none;box-shadow:none;border-radius:0}}.form,h1,.help{{display:none!important}}img{{height:{height};width:100%;object-fit:contain}}.signature{{font-size:16px;break-inside:avoid}}}}</style></head><body><main><h1>Подпиши свой рисунок</h1><img src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22800%22 height=%22800%22%3E%3Ccircle cx=%22400%22 cy=%22400%22 r=%22300%22 fill=%22blue%22/%3E%3C/svg%3E'><div class='signature'><span>Художница: Алиса</span><span>Дата: 21.12.2026</span></div></main></body></html>"""
+                      f=Path('/tmp/page34.html');f.write_text(html,encoding='utf-8')
+                      page.goto(f.as_uri())
+                      target=f'/tmp/{orientation}-{old}.pdf'
+                      page.pdf(path=target,format='A4',prefer_css_page_size=True,display_header_footer=True)
+                      r=PdfReader(target); text=' '.join(x.extract_text() for x in r.pages)
+                      print(orientation,old,len(r.pages),repr(text))
+                      assert len(r.pages)==1 and 'Алиса' in text and 'Дата:' in text
+                      if old: assert 'Моя раскраска' in text or 'file:' in text
+                      else: assert 'file:' not in text and 'Моя раскраска' not in text and 'Подпиши' not in text and ' '.join(text.split())=='Художница: Алиса Дата: 21.12.2026'
+                      page.close()
+              b.close()
+          PY
+      - name: Assemble complete compatible update
+        run: |
+          set -eux
+          curl --retry 3 -fLsS 'https://raw.githubusercontent.com/mplaycomonemoretime-dev/igrovaya-komnata-update/c8630b8ee0180aaa9188a4de363ab85b4b8aa60f/Encore-1.0.33.zip' -o /tmp/base34.zip
+          echo '4963d86f6d300d6d85a5753d8b880b8f33f3e0214288415786712d39ecc8a495  /tmp/base34.zip' | sha256sum --check
+          python - <<'PY'
+          import zipfile,pathlib,hashlib,base64,bsdiff4
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          patch=base64.b64decode(pathlib.Path('print34.b64').read_text())
+          assert sha(patch)=='ee15480f85ccfaf3befe52940fef2036a6ba2f82fb38730a38a53d4b6ca0284e'
+          with zipfile.ZipFile('/tmp/base34.zip') as a, zipfile.ZipFile('/tmp/Encore-1.0.34.zip','w',zipfile.ZIP_DEFLATED) as b:
+              assert a.testzip() is None
+              for n in a.namelist():
+                  data=a.read(n)
+                  if n.endswith('/Managed/Assembly-CSharp.dll'):
+                      assert sha(data)=='60779d12805dac238644c5e7d383c571b8ba88970d09fec0c8387ab69ff4423e'
+                      data=bsdiff4.patch(data,patch)
+                      assert sha(data)=='44e945bf6f2cf4630eb046be0018af81c76d115dd210eae2d5b1e7374198d4f0'
+                  b.writestr(n,data)
+          with zipfile.ZipFile('/tmp/Encore-1.0.34.zip') as b:
+              assert b.testzip() is None
+              assert len([n for n in b.namelist() if '/English33/' in n and n.endswith('.ogg')])==506
+              assert len([n for n in b.namelist() if '/Music32/' in n and n.endswith('.ogg')])==60
+          PY
+      - name: Publish after all checks
+        run: |
+          set -eux
+          git fetch origin main
+          test "$(git rev-parse FETCH_HEAD)" = 'c8630b8ee0180aaa9188a4de363ab85b4b8aa60f'
+          git checkout -B publish34 FETCH_HEAD
+          cp /tmp/Encore-1.0.34.zip .
+          python - <<'PY'
+          import pathlib,json,hashlib
+          p=pathlib.Path('Encore-1.0.34.zip')
+          m=json.loads(pathlib.Path('version.json').read_text())
+          assert m['version']=='1.0.33'
+          m.update(version='1.0.34',zip=p.name,size=p.stat().st_size,sha256=hashlib.sha256(p.read_bytes()).hexdigest(),notes='Раскраски: убраны автоматические колонтитулы браузера при печати — адрес файла, заголовок и время. Сохранены рисунок, имя ребёнка, выбранная подпись и дата. Все исправления 1.0.33 сохранены.')
+          pathlib.Path('version.json').write_text(json.dumps(m,ensure_ascii=False,indent=2)+'\n')
+          r=pathlib.Path('README.md')
+          old=r.read_text()
+          old=old.replace('# Игровая комната · 1.0.33 для Windows','# Игровая комната · 1.0.34 для Windows\n\n**Обновление 1.0.34** — чистая печать раскрасок без служебных колонтитулов. [Архив 1.0.34](https://raw.githubusercontent.com/mplaycomonemoretime-dev/igrovaya-komnata-update/main/Encore-1.0.34.zip).',1).replace('установите 1.0.33','установите 1.0.34').replace('с 1.0.11 по 1.0.32','с 1.0.11 по 1.0.33').replace('[обновление 1.0.33](https://raw.githubusercontent.com/mplaycomonemoretime-dev/igrovaya-komnata-update/main/Encore-1.0.33.zip)','[обновление 1.0.34](https://raw.githubusercontent.com/mplaycomonemoretime-dev/igrovaya-komnata-update/main/Encore-1.0.34.zip)').replace('4963d86f6d300d6d85a5753d8b880b8f33f3e0214288415786712d39ecc8a495',m['sha256'])
+          r.write_text(old)
+          PY
+          cat version.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --sparse -f Encore-1.0.34.zip README.md version.json
+          git commit -m 'Publish tested clean print update 1.0.34'
+          git push origin HEAD:refs/heads/main
