@@ -1,0 +1,29 @@
+name: Verify Windows package 1.0.28
+on:
+  push:
+    branches: [stage/encore-1.0.28]
+    paths: ['.github/workflows/assemble-1028.yml']
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /parts28/
+          sparse-checkout-cone-mode: false
+      - name: Validate archive and store on staging branch
+        run: |
+          set -eu
+          cat parts28/part-* > Encore-1.0.28.zip
+          echo '1a3bdea58fb1a6e144506c157ceda636590bc12f434934deec45d7cf196c597f  Encore-1.0.28.zip' | sha256sum --check
+          unzip -tq Encore-1.0.28.zip
+          git hash-object Encore-1.0.28.zip
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --sparse -f Encore-1.0.28.zip
+          git commit -m 'Проверен пакет обновления 1.0.28'
+          git push origin HEAD:refs/heads/stage/encore-1.0.28
