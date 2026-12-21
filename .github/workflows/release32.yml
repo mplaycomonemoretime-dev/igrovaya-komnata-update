@@ -1,0 +1,55 @@
+name: Assemble full Windows update 1.0.32
+on:
+  push:
+    branches: [stage/release-1.0.32]
+    paths: ['.github/workflows/release32.yml']
+permissions:
+  contents: write
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /parts32/
+          sparse-checkout-cone-mode: false
+      - run: |
+          set -eux
+          cat parts32/part-* > code32.zip
+          echo '79fd1cc29063a090b6944023f7056c68353b1eb3bcd707bb198d7ef65bd0ff41  code32.zip' | sha256sum --check
+          base=https://raw.githubusercontent.com/mplaycomonemoretime-dev/igrovaya-komnata-update
+          download() {
+            for i in $(seq 1 50); do
+              if curl -fLsS --max-time 120 "$base/$1/$2?attempt=$i" -o "$2.tmp" && unzip -tq "$2.tmp"; then mv "$2.tmp" "$2"; return 0; fi
+              sleep 10
+            done
+            return 1
+          }
+          download stage/encore-1.0.32 music32.zip
+          download stage/english-1.0.32 english32.zip
+          python - <<'PY'
+          import zipfile,pathlib,hashlib,json
+          files=['code32.zip','music32.zip','english32.zip']
+          dest=pathlib.Path('Encore-1.0.32.zip')
+          with zipfile.ZipFile(dest,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as out:
+              for f in files:
+                  with zipfile.ZipFile(f) as z:
+                      for n in z.namelist():out.writestr(n,z.read(n))
+          with zipfile.ZipFile(dest) as z:
+              assert z.testzip() is None
+              assert len(set(z.namelist()))==len(z.namelist())
+              assert len([n for n in z.namelist() if '/Music32/' in n and n.endswith('.ogg')])==60
+              assert len([n for n in z.namelist() if '/English32/' in n and n.endswith('.ogg')])>=490
+          data=dest.read_bytes()
+          assert len(data)<104000000, 'Archive exceeds GitHub size limit'
+          m={'version':'1.0.32','zip':dest.name,'size':len(data),'sha256':hashlib.sha256(data).hexdigest(),'notes':'60 полноформатных инструментальных композиций Kevin MacLeod (CC BY 4.0); каждой игре назначена своя запись. В английском: задание на английском и русском, правильный ответ на русском и английском. 11 тем, 117 слов. Сохранены исправления пазлов, печати, звука девочек и пробный период 60 минут.','date':'2026-12-21'}
+          pathlib.Path('release-meta32.json').write_text(json.dumps(m,ensure_ascii=False,indent=2)+'\n')
+          print(m)
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --sparse -f Encore-1.0.32.zip release-meta32.json
+          git commit -m 'Проверен полный пакет MURADIUM 1.0.32'
+          git push origin HEAD:refs/heads/stage/release-1.0.32
