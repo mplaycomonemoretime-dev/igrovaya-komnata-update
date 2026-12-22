@@ -1,14 +1,16 @@
-# Игровая комната · 1.0.45 для Windows
+# Игровая комната · 1.0.46 для Windows
 
-**Обновление 1.0.45** — новая смешная игра «Держи диван!» на 5 уровней; в «Кукле Наргизе» убрана причёска «Кудряшки». [Архив 1.0.45](https://raw.githubusercontent.com/mplaycomonemoretime-dev/igrovaya-komnata-update/main/Encore-1.0.45.zip).
+**Обновление 1.0.46** — крылья и полёты в «Держи диван!», настоящий звук битой посуды, табло в «Футболе», взрывающиеся «Кегли». [Архив 1.0.46](https://raw.githubusercontent.com/mplaycomonemoretime-dev/igrovaya-komnata-update/main/Encore-1.0.46.zip).
 
-**Обновление 1.0.44** — новая карточка и стол в «Кристальном потоке», шарики быстрее, кнопка «Выход»; тёмная сцена и аккуратные причёски в «Кукле Наргизе»; спокойный «Дикий Запад» и крупные медленные «Тарелочки». [Архив 1.0.44](https://raw.githubusercontent.com/mplaycomonemoretime-dev/igrovaya-komnata-update/main/Encore-1.0.45.zip).
+**Обновление 1.0.45** — новая смешная игра «Держи диван!» на 5 уровней; в «Кукле Наргизе» убрана причёска «Кудряшки». [Архив 1.0.45](https://raw.githubusercontent.com/mplaycomonemoretime-dev/igrovaya-komnata-update/main/Encore-1.0.46.zip).
 
-**Обновление 1.0.43** — шторка камеры работает, новые шарики и пауза в «Кристальном потоке», тени, цвет наряда и печать в «Кукле Наргизе». [Архив 1.0.43](https://raw.githubusercontent.com/mplaycomonemoretime-dev/igrovaya-komnata-update/main/Encore-1.0.45.zip).
+**Обновление 1.0.44** — новая карточка и стол в «Кристальном потоке», шарики быстрее, кнопка «Выход»; тёмная сцена и аккуратные причёски в «Кукле Наргизе»; спокойный «Дикий Запад» и крупные медленные «Тарелочки». [Архив 1.0.44](https://raw.githubusercontent.com/mplaycomonemoretime-dev/igrovaya-komnata-update/main/Encore-1.0.46.zip).
 
-**Обновление 1.0.42** — «Кукла Наргиза», шашки «Золотая коллекция», новый «Дикий Запад» и «Снежки», эффекты «Кристального потока», ИК-шторка камеры, обновление без вылетов. [Архив 1.0.42](https://raw.githubusercontent.com/mplaycomonemoretime-dev/igrovaya-komnata-update/main/Encore-1.0.45.zip).
+**Обновление 1.0.43** — шторка камеры работает, новые шарики и пауза в «Кристальном потоке», тени, цвет наряда и печать в «Кукле Наргизе». [Архив 1.0.43](https://raw.githubusercontent.com/mplaycomonemoretime-dev/igrovaya-komnata-update/main/Encore-1.0.46.zip).
 
-**Обновление 1.0.40** — «Кристальный поток» как настоящая Зума: катящиеся шарики со звуком, откат и удары цепочки, огненный шар-взрыв и бонусы; снова работают «Привидения» и раскраска домиков. [Архив 1.0.40](https://raw.githubusercontent.com/mplaycomonemoretime-dev/igrovaya-komnata-update/main/Encore-1.0.45.zip).
+**Обновление 1.0.42** — «Кукла Наргиза», шашки «Золотая коллекция», новый «Дикий Запад» и «Снежки», эффекты «Кристального потока», ИК-шторка камеры, обновление без вылетов. [Архив 1.0.42](https://raw.githubusercontent.com/mplaycomonemoretime-dev/igrovaya-komnata-update/main/Encore-1.0.46.zip).
+
+**Обновление 1.0.40** — «Кристальный поток» как настоящая Зума: катящиеся шарики со звуком, откат и удары цепочки, огненный шар-взрыв и бонусы; снова работают «Привидения» и раскраска домиков. [Архив 1.0.40](https://raw.githubusercontent.com/mplaycomonemoretime-dev/igrovaya-komnata-update/main/Encore-1.0.46.zip).
 
 **Обновление 1.0.39** — «Кристальный поток» с круговой трассой, центральным лотосом и новым прицелом. [Архив 1.0.39](https://raw.githubusercontent.com/mplaycomonemoretime-dev/igrovaya-komnata-update/main/Encore-1.0.39.zip).
 
@@ -46,7 +48,7 @@
 
 ## Если игра уже установлена
 
-В версиях с 1.0.11 по 1.0.44 откройте **Настройки → Обновление** и установите 1.0.45. Оставьте интернет подключённым до первого появления меню. Сам архив обновления занимает около 86 МБ; если отсутствуют ресурсы, игра загрузит их дополнительно. Если вы пропустили версию 1.0.12, дополнительно загрузится её графика.
+В версиях с 1.0.11 по 1.0.45 откройте **Настройки → Обновление** и установите 1.0.46. Оставьте интернет подключённым до первого появления меню. Сам архив обновления занимает около 86 МБ; если отсутствуют ресурсы, игра загрузит их дополнительно. Если вы пропустили версию 1.0.12, дополнительно загрузится её графика.
 
 ## Установка с нуля
 
@@ -55,11 +57,12 @@
 Вручную:
 
 
-1. Скачайте [основную игру](https://raw.githubusercontent.com/mplaycomonemoretime-dev/igrovaya-komnata-update/main/IgrovayaKomnata.zip) и [обновление 1.0.45](https://raw.githubusercontent.com/mplaycomonemoretime-dev/igrovaya-komnata-update/main/Encore-1.0.45.zip).
+1. Скачайте [основную игру](https://raw.githubusercontent.com/mplaycomonemoretime-dev/igrovaya-komnata-update/main/IgrovayaKomnata.zip) и [обновление 1.0.46](https://raw.githubusercontent.com/mplaycomonemoretime-dev/igrovaya-komnata-update/main/Encore-1.0.46.zip).
 2. Распакуйте основную игру в папку с правом записи. Распакуйте обновление в ту же папку с заменой файлов. Обе части должны находиться в одной папке `StenaKidalka_Data` рядом с `StenaKidalka.exe`.
 3. Запустите `StenaKidalka.exe` и дождитесь загрузки ресурсов. При обрыве связи запустите игру снова. Проверенные части обновления сохраняются.
 
-Для первого запуска оставьте минимум 2 ГБ свободного места. Архив обновления имеет контрольную сумму SHA-256 `ac2f94be2c86ffc7ad4259b550ce1fe660c06adaea39423fcab89bed799517ab`.
+Для первого запуска оставьте минимум 2 ГБ свободного места. Архив обновления имеет контрольную сумму SHA-256 `7f2ed04603cc53105557fdb511d50a050245cfffd2ec3aab8502018e34d67df7`.
 
 **Ctrl + M** сворачивает игру в трей. Двойной щелчок по значку возле часов возвращает окно.
 
+Звук битой посуды: записи cmusounddesign, Tomlija, lsprice (freesound.org) и spookymodem (opengameart.org), лицензия [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), обработаны.
