@@ -42,11 +42,16 @@
 
 ## Установка с нуля
 
+Проще всего: скачайте [установщик](https://raw.githubusercontent.com/mplaycomonemoretime-dev/igrovaya-komnata-update/main/IgrovayaKomnata-Setup.exe) (0,6 МБ) и запустите его — он сам скачает последнюю версию игры, распакует её и создаст значок на рабочем столе.
+
+Вручную:
+
+
 1. Скачайте [основную игру](https://raw.githubusercontent.com/mplaycomonemoretime-dev/igrovaya-komnata-update/main/IgrovayaKomnata.zip) и [обновление 1.0.40](https://raw.githubusercontent.com/mplaycomonemoretime-dev/igrovaya-komnata-update/main/Encore-1.0.40.zip).
 2. Распакуйте основную игру в папку с правом записи. Распакуйте обновление в ту же папку с заменой файлов. Обе части должны находиться в одной папке `StenaKidalka_Data` рядом с `StenaKidalka.exe`.
 3. Запустите `StenaKidalka.exe` и дождитесь загрузки ресурсов. При обрыве связи запустите игру снова. Проверенные части обновления сохраняются.
 
-Для первого запуска оставьте минимум 2 ГБ свободного места. Архив обновления имеет контрольную сумму SHA-256 `1a3eae0c6192b5a98c45150cbaa840ceda9c169c012100d6563a49729c11d6bd`.
+Для первого запуска оставьте минимум 2 ГБ свободного места. Архив обновления имеет контрольную сумму SHA-256 `59e7a345bfc813825297ae99e0c867f0c89aa044b522ecee0e7f07fe69bb5c1c`.
 
 **Ctrl + M** сворачивает игру в трей. Двойной щелчок по значку возле часов возвращает окно.
 
