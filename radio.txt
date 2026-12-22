@@ -1,0 +1,12 @@
+88.3|Ретро FM|хиты прошлых лет|http://retroserver.streamr.ru:8043/retro128
+89.1|Джаз|джаз без слов|https://jfm1.hostingradio.ru:14536/ijstream.mp3
+90.8|Relax FM|спокойная музыка|https://pub0201.101.ru/stream/trust/mp3/128/24?
+92.0|Сказка FM|сказки для детей|https://skazka.amgradio.ru/Skazka
+94.0|Детский хит|детские песни|https://deti.amgradio.ru/Deti http://deti.volna.top/Deti
+96.0|Дорожное радио|песни в дорогу|http://dorognoe.hostingradio.ru:8000/dorognoe
+96.8|Детское радио|песни и сказки|https://cast.severmedia.ru:5443/DET_11_01 http://s0.radioheart.ru:8000/detifm76
+98.4|Радио Рекорд|танцевальная музыка|https://air.unmixed.ru/record320 https://radio-srv1.11one.ru/record192k.mp3
+99.2|Орфей|классическая музыка|https://orfeyfm.hostingradio.ru:8034/orfeyfm192.mp3 https://channels.fonotron.ru:8000/Chan_72_256.mp3
+101.0|Новогоднее радио|новогодние песни|https://s3.radiostreams.ru/novogodneeradio https://radio.discomagic.ru/mood-novogodnee
+103.4|Маяк|музыка и разговоры|http://icecast.vgtrk.cdnvideo.ru/mayakfm_mp3_192kbps
+106.2|Европа Плюс|современные хиты|http://ep128server.streamr.ru:8030/ep128
