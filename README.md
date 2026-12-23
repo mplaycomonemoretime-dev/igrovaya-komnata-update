@@ -1,4 +1,6 @@
-# Игровая комната · 1.0.55 для Windows
+# Игровая комната · 1.0.56 для Windows
+
+**Обновление 1.0.56** — урок «Новые платы»: 12 плат, Wi-Fi, Raspberry Pi и Python; объяснение каждого провода в лабораториях Arduino и дрона. [Архив 1.0.56](https://raw.githubusercontent.com/mplaycomonemoretime-dev/igrovaya-komnata-update/main/Encore-1.0.56.zip).
 
 **Обновление 1.0.55** — «Кукла Наргиза»: без звуков нажатия, кнопка «Отменить». [Архив 1.0.55](https://raw.githubusercontent.com/mplaycomonemoretime-dev/igrovaya-komnata-update/main/Encore-1.0.55.zip).
 
