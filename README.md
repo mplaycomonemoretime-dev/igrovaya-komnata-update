@@ -1,4 +1,6 @@
-# Игровая комната · 1.0.53 для Windows
+# Игровая комната · 1.0.54 для Windows
+
+**Обновление 1.0.54** — «Кукла Наргиза»: 31 причёска, выбор мелодии; музыка вынесена отдельно в папку `music32` и докачивается игрой сама. [Архив 1.0.54](https://raw.githubusercontent.com/mplaycomonemoretime-dev/igrovaya-komnata-update/main/Encore-1.0.54.zip).
 
 **Обновление 1.0.53** — новая «Кукла Наргиза»: 147 вещей, причёски, макияж, питомцы, показ мод; настоящая музыка в Arduino-лаборатории. [Архив 1.0.53](https://raw.githubusercontent.com/mplaycomonemoretime-dev/igrovaya-komnata-update/main/Encore-1.0.53.zip).
 
