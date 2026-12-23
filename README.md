@@ -1,4 +1,6 @@
-# Игровая комната · 1.0.54 для Windows
+# Игровая комната · 1.0.55 для Windows
+
+**Обновление 1.0.55** — «Кукла Наргиза»: без звуков нажатия, кнопка «Отменить». [Архив 1.0.55](https://raw.githubusercontent.com/mplaycomonemoretime-dev/igrovaya-komnata-update/main/Encore-1.0.55.zip).
 
 **Обновление 1.0.54** — «Кукла Наргиза»: 31 причёска, выбор мелодии; музыка вынесена отдельно в папку `music32` и докачивается игрой сама. [Архив 1.0.54](https://raw.githubusercontent.com/mplaycomonemoretime-dev/igrovaya-komnata-update/main/Encore-1.0.54.zip).
 
