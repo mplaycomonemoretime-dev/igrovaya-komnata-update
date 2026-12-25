@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="robots" content="noindex"><title>Камера для «Игровой комнаты»</title>
+<style>*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}html,body{height:100%;background:#0b1426;color:#fff;font-family:-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+video{position:fixed;inset:0;width:100%;height:100%;object-fit:contain;background:#000}video.m{transform:scaleX(-1)}
+#top{position:fixed;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 14px) 16px 26px;background:linear-gradient(#000c,#0000);display:flex;align-items:center;gap:10px;font-size:17px;font-weight:600}#dot{flex:none;width:12px;height:12px;border-radius:50%;background:#ffb020}#dot.ok{background:#3ddc74}#dot.bad{background:#ff5a5a}
+#bar{position:fixed;left:0;right:0;bottom:0;padding:26px 16px calc(env(safe-area-inset-bottom) + 18px);background:linear-gradient(#0000,#000c);display:flex;gap:12px;justify-content:center}
+button{font-family:inherit;font-weight:600;font-size:17px;line-height:1.1;color:#fff;background:#ffffff2b;border:0;border-radius:16px;padding:19px 22px;min-height:58px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}button.go{background:#2ea85a;font-size:21px;width:100%;max-width:420px}
+#start{position:fixed;inset:0;background:#0b1426;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:28px;text-align:center}h1{font-size:27px;line-height:1.2}p{font-size:18px;line-height:1.45;color:#c9d6ea;max-width:430px}[hidden]{display:none!important}</style></head>
+<body><video id="v" playsinline muted autoplay></video>
+<div id="top"><span id="dot"></span><span id="st">Подключаюсь к игре…</span></div>
+<div id="bar"><button id="flip">Задняя камера</button><button id="dim">Погасить экран</button></div>
+<div id="start"><h1>Камера для «Игровой комнаты»</h1><p id="msg">Телефон должен быть в той же сети Wi-Fi, что и компьютер с игрой. Картинка идёт только на ваш компьютер.</p><button class="go" id="go">Включить камеру</button></div>
+<div id="dark" hidden style="position:fixed;inset:0;background:#000;display:flex;align-items:center;justify-content:center;color:#444;font-size:16px">Камера работает. Коснитесь, чтобы включить экран</div>
+<script>
+'use strict';const $=i=>document.getElementById(i),v=$('v');let stream,pc,ch,front=localStorage_('front')!=='0',want={on:0,front:-1,w:1280,h:720,fps:24},busy=false,last=0,sent=0,lock,tryN=0,seen=0,timer,lastF;
+function localStorage_(k,x){try{if(x===undefined)return localStorage.getItem('igk_'+k);localStorage.setItem('igk_'+k,x)}catch(e){return null}}
+// адрес после # : 1 байт числа адресов, адреса по 4 байта, порт 2 байта, отпечаток 32 байта, ключ 24 символа
+function parse(){try{const s=location.hash.slice(1),r=atob(s.replace(/-/g,'+').replace(/_/g,'/')),b=[...r].map(c=>c.charCodeAt(0)),n=b[0];let o=1;const ip=[];for(let i=0;i<n;i++,o+=4)ip.push(b.slice(o,o+4).join('.'));const port=b[o]*256+b[o+1];o+=2;const fp=b.slice(o,o+32).map(x=>x.toString(16).padStart(2,'0').toUpperCase()).join(':');o+=32;const key=r.slice(o,o+24);if(key.length!==24||!n)return null;return{ip,port,fp,key}}catch(e){return null}}
+const T=parse();
+function say(t,c){$('st').textContent=t;$('dot').className=c||''}
+if(!T){$('msg').textContent='Откройте эту страницу по QR-коду с экрана игры: «Камера и лазер» → «Камера телефона».';$('go').hidden=true}
+async function open(){
+  const c={audio:false,video:{facingMode:front?'user':'environment',width:{ideal:want.w},height:{ideal:want.h},frameRate:{ideal:30}}};
+  if(stream)stream.getTracks().forEach(t=>t.stop());stream=await navigator.mediaDevices.getUserMedia(c);v.srcObject=stream;v.className=front?'m':'';await v.play().catch(()=>{});
+  stream.getVideoTracks()[0].onended=()=>setTimeout(()=>open().catch(()=>{}),800);
+}
+async function wake(){try{lock=await navigator.wakeLock.request('screen')}catch(e){}}
+function dial(){
+  clearTimeout(timer);if(pc){pc.onconnectionstatechange=null;pc.close()}seen=0;tryN++;pc=new RTCPeerConnection();const me=pc;ch=pc.createDataChannel('cam',{ordered:true});ch.binaryType='arraybuffer';ch.bufferedAmountLowThreshold=60000;const my=ch;
+  my.onopen=()=>{tryN=0;seen=performance.now();say('Подключено к игре','ok');hello()};my.onmessage=e=>{seen=performance.now();try{const n=JSON.parse(e.data);let re=n.w!==want.w||n.h!==want.h;want=n;if(n.front!==lastF){lastF=n.front;if(n.front>=0&&!!n.front!==front){flip();re=false}}if(re)open().catch(()=>{});say(n.on?'Игра смотрит через телефон':'Подключено. Жду, когда игре нужна камера','ok')}catch(x){}};
+  pc.onconnectionstatechange=()=>{if(me===pc&&(pc.connectionState==='failed'||pc.connectionState==='closed'))again()};
+  (async()=>{await pc.setLocalDescription(await pc.createOffer());const mid=(pc.localDescription.sdp.match(/a=mid:(\S+)/)||[,'0'])[1];
+    const a=['v=0','o=- 1 1 IN IP4 127.0.0.1','s=-','t=0 0','a=ice-lite','a=group:BUNDLE '+mid,'a=msid-semantic: WMS','m=application 9 UDP/DTLS/SCTP webrtc-datachannel','c=IN IP4 0.0.0.0','a=ice-ufrag:'+T.key.slice(0,8),'a=ice-pwd:'+T.key,'a=fingerprint:sha-256 '+T.fp,'a=setup:passive','a=mid:'+mid,'a=sctp-port:5000','a=max-message-size:1048576'];
+    T.ip.forEach((ip,i)=>a.push(`a=candidate:${i+1} 1 udp ${2130706431-i*256} ${ip} ${T.port} typ host`));a.push('a=end-of-candidates');
+    await pc.setRemoteDescription({type:'answer',sdp:a.join('\r\n')+'\r\n'});})().catch(e=>{say('Ошибка соединения: '+e.message,'bad');again()});
+  timer=setTimeout(()=>{if(me===pc&&my.readyState!=='open')again()},9000);
+}
+function again(){clearTimeout(timer);say(tryN>2?'Не вижу игру. Проверьте, что телефон и компьютер в одной сети Wi-Fi, а игра запущена':'Ищу игру…',tryN>2?'bad':'');timer=setTimeout(dial,1200)}
+function hello(){if(ch&&ch.readyState==='open')try{ch.send(JSON.stringify({front:front?1:0,w:v.videoWidth,h:v.videoHeight}))}catch(e){}}
+const cv=document.createElement('canvas'),cx=cv.getContext('2d',{alpha:false});
+function frame(){
+  const now=performance.now();if(seen&&now-seen>7000&&ch&&ch.readyState==='open'){seen=0;again()}
+  if(!busy&&ch&&ch.readyState==='open'&&want.on&&v.videoWidth&&now-last>=1000/want.fps-4&&ch.bufferedAmount<120000){
+    busy=true;last=now;const k=Math.min(1,want.w/Math.max(v.videoWidth,v.videoHeight)),w=Math.round(v.videoWidth*k/2)*2,h=Math.round(v.videoHeight*k/2)*2;if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}cx.drawImage(v,0,0,w,h);
+    cv.toBlob(async b=>{try{if(b){const d=await b.arrayBuffer();if(ch.readyState==='open'){ch.send(d);sent++}}}catch(e){}busy=false},'image/jpeg',.62);
+  }
+}
+setInterval(frame,8);
+$('go').onclick=async()=>{try{await open()}catch(e){$('msg').textContent=e.name==='NotAllowedError'?'Нет разрешения на камеру. Нажмите «аА» слева от адреса → «Настройки веб-сайта» → «Камера» → «Разрешить», затем обновите страницу.':'Камера не включилась: '+e.message;return}$('start').hidden=true;hello();wake();dial()};
+async function flip(){front=!front;localStorage_('front',front?'1':'0');try{await open()}catch(e){front=!front;await open().catch(()=>{})}name();hello()}function name(){$('flip').textContent=front?'Задняя камера':'Передняя камера'}name();$('flip').onclick=flip;
+$('dim').onclick=()=>{$('dark').hidden=false};$('dark').onclick=()=>{$('dark').hidden=true};
+document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'&&$('start').hidden){wake();if(!stream||stream.getVideoTracks()[0].readyState!=='live')await open().catch(()=>{});if(!ch||ch.readyState!=='open')dial()}});
+addEventListener('pagehide',()=>{if(pc)pc.close()});addEventListener('pageshow',e=>{if(e.persisted&&$('start').hidden)dial()});
+addEventListener('hashchange',()=>location.reload());
+</script></body></html>
