@@ -1,0 +1,10 @@
+Звук битой посуды (dish0–dish3.wav) собран из настоящих записей, лицензия CC BY 3.0
+(https://creativecommons.org/licenses/by/3.0/). Записи замедлены, наложены друг на друга и обрезаны.
+Авторы:
+- cmusounddesign — https://www.freesound.org/people/cmusounddesign/sounds/71947/
+- Tomlija — https://www.freesound.org/people/Tomlija/sounds/97669/
+- lsprice — https://www.freesound.org/people/lsprice/sounds/88808/
+- spookymodem — https://opengameart.org/content/breaking-bottle
+
+Маримба и музыкальная шкатулка (marimba.wav, musicbox.wav) — банк FluidR3 GM, автор Frank Wen, лицензия MIT;
+записи нот — https://github.com/gleitz/midi-js-soundfonts

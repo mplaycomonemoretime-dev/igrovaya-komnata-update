@@ -1,0 +1,4 @@
+find.bin, mesh.bin — веса моделей MediaPipe Face Detection и Face Mesh (Google LLC), преобразованы в собственный формат.
+Лицензия: Apache License 2.0 — https://www.apache.org/licenses/LICENSE-2.0
+Исходный проект: https://github.com/google-ai-edge/mediapipe
+Камера обрабатывается только на этом компьютере: кадры никуда не отправляются и не сохраняются.

@@ -1,0 +1,1 @@
+Offline generated speech: Kokoro-82M, af_heart, Apache-2.0 (https://huggingface.co/hexgrad/Kokoro-82M); Piper ru_RU-natasha-medium, SOVA-TTS Natasha dataset CC BY 4.0 (http://dataset.sova.ai/SOVA-TTS/natasha). Models not distributed. Russian model card included.

@@ -1,0 +1,9 @@
+Звуки погонь собраны программой Tools/Chase/sound.py из открытых записей:
+- CC0-Public-Domain-Sounds (github.com/lavenderdotpet/CC0-Public-Domain-Sounds) — CC0, общественное достояние;
+- Moodist (github.com/remvze/moodist) — записи природы, Pixabay Content License и CC0.
+Моторы синтезированы самой программой.
+
+Вторая редакция (Tools/Chase/sound2.py): мотор, голоса зверей и птиц — записи с OpenGameArt под CC0 (общественное достояние):
+racing car engine sound loops, engine sounds2, car acceleration, car engine start up 02, misc sfx pack, war on water sndfx, big scary troll sounds,
+monster snarls, solo seagull sound effects, peacock scream, crow caw, forest bird sounds, steampunk fantasy voices.
+Музыка «Космического боя»: Eclipse Legion (vitalezzz) и Determined Pursuit (Emma_MA), обе CC0.
