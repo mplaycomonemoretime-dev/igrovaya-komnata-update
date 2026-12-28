@@ -1,4 +1,6 @@
-# Игровая комната · 1.0.82 для Windows
+# Игровая комната · 1.0.83 для Windows
+
+**Обновление 1.0.83** — «Сбей беспилотник»: исправлен чёрный экран на некоторых видеокартах. [Архив 1.0.83](https://raw.githubusercontent.com/mplaycomonemoretime-dev/igrovaya-komnata-update/main/Encore-1.0.83.zip).
 
 **Обновление 1.0.82** — «Сбей беспилотник» в новой графике: живой город, день сменяется ночью, солнечные лучи, огонь и дым. [Архив 1.0.82](https://raw.githubusercontent.com/mplaycomonemoretime-dev/igrovaya-komnata-update/main/Encore-1.0.82.zip).
 
