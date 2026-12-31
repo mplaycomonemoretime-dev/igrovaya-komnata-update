@@ -1,0 +1,126 @@
+#en
+V ГЛАСНЫЕ|A,E,I,O,U,E|СОГЛАСНЫЕ|B,K,M,R,S,T
+P ABCDEFGHIKLMNOPRSTUW
+X TO MI RA LO PE
+L FI_H:S:RLTK MO_N:O:IAUE TR_E:E:AIOK BA_L:L:RTKU LI_N:O:AUTK FRO_:G:TLKS DU_K:C:RLGT STA_:R:CMKD
+L HO_SE:U:TALK BR_AD:E:AIUT SCH_OL:O:AEIU WAT_R:E:AOIU RAB_IT:B:TDPM FLO_ER:W:RTKN MO_KEY:N:RTSC TIG_R:E:AOIU
+L FRI_ND:E:AOUI BEA_TIFUL:U:OEIA KNI_E:F:TVSP CAS_LE:T:SCDK BUTT_RFLY:E:AOUI SAN_WICH:D:TGBK WE_NESDAY:D:TNBK LI_RARY:B:DPRT
+W CAT=It says meow|DOG=Man’s best friend|SUN=Shines in the sky|BEE=Makes honey|FISH=Swims in the river|MOON=Shines at night|MILK=White and tasty|TREE=Has leaves
+W APPLE=A round fruit|HORSE=Gallops and neighs|TIGER=A striped big cat|SNOW=White and cold|BREAD=Baked from flour|CLOCK=Shows the time|WHALE=Huge, in the ocean|TRAIN=Runs on rails
+W ROCKET=Flies into space|SCHOOL=Children learn there|FLOWER=Grows in the garden|DOLPHIN=Clever, in the sea|RAINBOW=Seven colours after rain|UMBRELLA=Keeps the rain off|PENGUIN=A bird that cannot fly|SNOWMAN=Has a carrot nose
+Y TI-GER|RAB-BIT|WA-TER|FLOW-ER|PEN-CIL|BA-NA-NA|TO-MA-TO|PO-TA-TO|EL-E-PHANT|DI-NO-SAUR|UM-BREL-LA|TEL-E-PHONE|WIN-DOW|MON-KEY
+S The cat is sleeping|Dad reads a book|Birds sing in spring|The sun shines brightly|Mum cooks tasty soup|Children play at home|The dog runs fast
+S The cat sleeps on the sofa|We walk to school every morning|Birds fly south in autumn|Grandma bakes very tasty pies|Children ride sledges in winter|I love reading interesting books|My brother plays football after school
+G The cat _ milk.|drinks|reads,flies,sings|Birds _ south.|fly|swim,crawl,sleep|The sun _ brightly.|shines|cries,jumps,eats|Mum _ soup.|cooks|draws,flies,reads|Fish _ in the river.|swim|fly,run,sing|Bees make _ .|honey|milk,snow,stones|Cows give _ .|milk|honey,wool,eggs|Summer is very _ .|hot|cold,snowy,dark|At night we see _ .|stars|grass,rainbows,sunshine|We write in a _ .|notebook|pan,hat,window
+#zh-CN
+V 动物|小狗,小猫,大象,老虎,兔子,熊猫|植物|大树,小草,荷花,竹子,向日葵,玫瑰
+P 大小上下日月水火山石田木人口手天地风雨花
+X 子 天 水 小 花
+L 苹_:果:树叶书米 _猫:小:下书火田 老_:虎:书米叶石 大_:象:米叶石灯 飞_:机:树米叶石 _球:足:叶米灯石 太_:阳:米叶石灯 月_:亮:米书石灯
+L 长颈_:鹿:马羊牛狗 向日_:葵:树草叶瓜 自行_:车:船机马路 冰_淋:激:冷水雪凉 西红_:柿:瓜果花豆 机器_:人:车手船水 图书_:馆:店校院家 大熊_:猫:狗虎羊牛
+L 春夏秋_:冬:雪冷天风 东南西_:北:中上下左 五颜六_:色:花红画光 画蛇添_:足:手头尾角 守株待_:兔:鹿羊鸟鱼 井底之_:蛙:鱼鸟虫龟 七上八_:下:中左里高 三心二_:意:口手人心
+W 太阳=白天挂在天上|月亮=晚上发光|小狗=汪汪叫|小猫=喵喵叫|苹果=红红的水果|大象=有长长的鼻子|牛奶=白色的饮料|雪人=鼻子是胡萝卜
+W 长颈鹿=脖子最长的动物|大熊猫=爱吃竹子|自行车=两个轮子，用脚踩|西红柿=又红又酸甜的菜|向日葵=跟着太阳转的花|冰激凌=夏天吃的凉凉的甜点|机器人=会干活的机器|图书馆=可以借书的地方
+W 春夏秋冬=一年四季|东南西北=四个方向|五颜六色=很多种颜色|守株待兔=在树桩旁等兔子|画蛇添足=给蛇画上了脚|井底之蛙=只看见一小片天|三心二意=做事不专心|宇宙飞船=飞向太空
+Y 长-颈-鹿|大-熊-猫|自-行-车|西-红-柿|向-日-葵|冰-激-凌|机-器-人|图-书-馆|春-夏-秋-冬|东-南-西-北|五-颜-六-色|宇-宙-飞-船|公-共-汽-车|直-升-机
+S 小猫 在 睡觉|爸爸 看 报纸|妈妈 做 饭|小鸟 在 唱歌|太阳 出来 了|我们 去 学校|小狗 跑得 很快
+S 小猫 睡在 沙发 上|孩子们 在 公园里 踢球|冬天 我们 一起 堆雪人|奶奶 做的 饼 很好吃|我 喜欢 看 有趣的 书|秋天 小鸟 飞向 南方|哥哥 每天 骑车 上学
+G 小猫 _ 牛奶 。|喝|飞,唱,读|小鸟 _ 向南方 。|飞|游,爬,睡|妈妈在 _ 汤 。|煮|画,飞,读|鱼在河里 _ 。|游|飞,跑,唱|蜜蜂采 _ 。|蜜|雪,石头,牛奶|奶牛产 _ 。|牛奶|蜂蜜,鸡蛋,羊毛|夏天很 _ 。|热|冷,黑,湿|夜空中有 _ 。|星星|草,彩虹,鱼|我用 _ 画画 。|铅笔|勺子,叉子,皮球|小松鼠吃 _ 。|松果|骨头,石头,雪
+#ar
+V حيوانات|قطة,كلب,أسد,أرنب,حصان,بقرة|نباتات|شجرة,وردة,عشب,نخلة,زهرة,قمح
+P ابتثجحخدرسشصعفقكلمنهوي
+X مو تا ري لو با
+L سم_ة:ك:تبدج قم_:ر:تبدج شج_ة:ر:تبسك كر_ة:س:تبدج با_:ب:كجشف حل_ب:ي:واتم تفا_ة:ح:خجعب أر_ب:ن:كجشف
+L مد_سة:ر:لنتب سيا_ة:ر:لنتب حد_قة:ي:واتب طائ_ة:ر:لنتب عص_ور:ف:قبتك مفت_ح:ا:ويتب صدي_:ق:كفجت دلف_ن:ي:واتب
+L مس_شفى:ت:طدثب مك_بة:ت:طدثب فر_شة:ا:ويعب صارو_:خ:حجكغ سل_فاة:ح:هخعج ثلا_ة:ج:حخشب بطر_ق:ي:واعب مث_ث:ل:رنبت
+W قطة=تقول مياو|كلب=صديق الإنسان|شمس=تضيء في النهار|قمر=يضيء في الليل|سمك=يسبح في الماء|نحلة=تصنع العسل|حليب=أبيض ولذيذ|باب=ندخل منه
+W تفاحة=فاكهة حمراء مستديرة|حصان=يركض ويصهل|أسد=ملك الغابة|ثلج=أبيض وبارد|خبز=يُصنع من الدقيق|ساعة=تعرف منها الوقت|قطار=يسير على القضبان|أرنب=أذناه طويلتان
+W صاروخ=يطير إلى الفضاء|مدرسة=يتعلم فيها الأطفال|فراشة=لها أجنحة ملونة|دلفين=ذكي ويعيش في البحر|سيارة=لها أربع عجلات|بطريق=طائر لا يطير|سلحفاة=تحمل بيتها وتمشي ببطء|مظلة=تحمي من المطر
+Y مد-ر-سة|تف-فا-حة|سي-يا-رة|ح-دي-قة|ف-را-شة|طا-ئ-رة|أر-نب|دل-فين|مف-تاح|عص-فور|ب-ق-رة|ش-ج-رة|س-لح-فاة|صا-روخ
+S القطة تنام الآن|أبي يقرأ كتابًا|أمي تطبخ الحساء|الشمس تشرق صباحًا|الطائر يغني أغنية|الأطفال يلعبون معًا|الكلب يركض بسرعة
+S القطة تنام على الأريكة|نحن نذهب إلى المدرسة|الأطفال يلعبون بالكرة في الحديقة|جدتي تصنع فطائر لذيذة|أنا أحب قراءة القصص|الطيور تطير نحو الجنوب|أخي يلعب كرة القدم
+G القطة _ الحليب .|تشرب|تقرأ,تطير,تغني|الطيور _ نحو الجنوب .|تطير|تسبح,تزحف,تنام|أمي _ الحساء .|تطبخ|ترسم,تطير,تقرأ|السمك _ في النهر .|يسبح|يطير,يركض,يغني|النحلة تصنع _ .|العسل|الحليب,الثلج,الحجارة|البقرة تعطي _ .|الحليب|العسل,الصوف,البيض|الصيف _ جدًا .|حار|بارد,مظلم,مثلج|في الليل نرى _ .|النجوم|العشب,الشمس,الألوان|أرسم بـ _ .|القلم|الملعقة,الشوكة,الكرة|السنجاب يأكل _ .|الجوز|العظم,الحجر,الثلج
+#tr
+V ГЛАСНЫЕ|A,E,I,İ,O,Ü|СОГЛАСНЫЕ|B,K,M,R,S,T
+P ABCDEGHIİKLMNOPRSTUY
+X MA Tİ RU LO PE
+L BAL_K:I:UOEÜ GÜNE_:Ş:TRKL ELM_:A:IOUÜ KED_:İ:OUÜA AĞA_:Ç:TRLK ÇİÇE_:K:TRLM KÖP_K:E:AOUI YILDI_:Z:RMLT
+L TAV_AN:Ş:RLTK OK_L:U:OAEİ ARAB_:A:OUİE KELEB_K:E:AOUI KAR_UZ:P:TLSK PORT_KAL:A:EİOÜ ASLA_:N:RTKL KIRM_ZI:I:AEOU
+L TELEF_N:O:AEİÜ KAPLUMBA_A:Ğ:RLTS BİLG_SAYAR:İ:AOUÜ KÜTÜPHAN_:E:AOİU ZÜ_AFA:R:LTKM ÖĞRET_EN:M:RLTS HELİKO_TER:P:TLSK GÖK_UŞAĞI:K:TLRS
+W KEDİ=Miyav der|KÖPEK=İnsanın dostu|GÜNEŞ=Gökyüzünde parlar|AY=Geceleri parlar|BALIK=Suda yüzer|SÜT=Beyaz bir içecek|ARI=Bal yapar|TOP=Ona vururlar
+W ELMA=Yuvarlak bir meyve|ASLAN=Ormanlar kralı|TİLKİ=Kızıl ve kurnaz|KAR=Beyaz ve soğuk|EKMEK=Undan yapılır|SAAT=Zamanı gösterir|TREN=Raylarda gider|TAVŞAN=Uzun kulaklı
+W ROKET=Uzaya uçar|OKUL=Orada öğrenirler|ÇİÇEK=Bahçede açar|YUNUS=Denizde yaşar, akıllıdır|KELEBEK=Renkli kanatları var|ŞEMSİYE=Yağmurdan korur|PENGUEN=Uçamayan bir kuş|ZÜRAFA=Boynu çok uzun
+Y A-RA-BA|EL-MA|KE-Dİ|KA-LEM|TA-VUK|DO-MA-TES|KE-LE-BEK|TE-LE-FON|PA-TA-TES|KA-RIN-CA|PEN-CE-RE|O-YUN-CAK|ZÜ-RA-FA|Lİ-MON
+S Kedi süt içiyor|Babam kitap okuyor|Annem çorba pişiriyor|Güneş parlak ışıldıyor|Çocuklar evde oynuyor|Kuş şarkı söylüyor|Köpek hızlı koşuyor
+S Kedi kanepenin üstünde uyuyor|Biz her sabah okula gidiyoruz|Kuşlar sonbaharda güneye uçar|Büyükannem lezzetli börekler yapıyor|Çocuklar kışın kızakla kayıyor|Ben ilginç kitaplar okumayı severim|Kardeşim okuldan sonra futbol oynuyor
+G Kedi süt _ .|içiyor|okuyor,uçuyor,yazıyor|Kuşlar güneye _ .|uçuyor|yüzüyor,sürünüyor,uyuyor|Annem çorba _ .|pişiriyor|çiziyor,uçuyor,okuyor|Balık nehirde _ .|yüzüyor|uçuyor,koşuyor,okuyor|Arı _ yapar.|bal|süt,kar,taş|İnek _ verir.|süt|bal,yün,yumurta|Yazın hava çok _ .|sıcak|soğuk,karlı,karanlık|Gece gökte _ var.|yıldızlar|çimen,güneş,balık|Resmi _ çiziyorum.|kalemle|kaşıkla,çatalla,topla|Sincap _ yer.|fındık|kemik,taş,kar
+#es
+V ГЛАСНЫЕ|A,E,I,O,U,É|СОГЛАСНЫЕ|B,L,M,R,S,T
+P ABCDEFGILMNOPRSTUV
+X TO MI RA LU PE
+L GA_O:T:MBCF LUN_:A:IUEK S_L:O:AIEU PERR_:O:IUEK ÁRB_L:O:AEIU CAS_:A:IUKT PE_:Z:TKLM FL_R:O:AEIU
+L MANZ_NA:A:EIOU ESCU_LA:E:AIOU CABA_LO:L:RTSM CONE_O:J:RTSM RA_ÓN:T:DLPB AMAR_LLO:I:AEOU ESTR_LLA:E:AIOU TI_RE:G:LMTC
+L MARIP_SA:O:AEIU BI_LIOTECA:B:VPTD ELE_ANTE:F:PTSL HELICÓ_TERO:P:BTCF ZAN_HORIA:A:EIOU PARA_UAS:G:JTLP DINO_AURIO:S:ZTRL _IPOPÓTAMO:H:JGTR
+W GATO=Dice miau|PERRO=El mejor amigo del hombre|SOL=Brilla en el cielo|LUNA=Brilla de noche|PEZ=Nada en el río|PAN=Se hace con harina|OSO=Le gusta la miel|FLOR=Crece en el jardín
+W MANZANA=Una fruta redonda|LECHE=Blanca y rica|NIEVE=Blanca y fría|TREN=Va por raíles|RELOJ=Dice la hora|ZORRO=Naranja y astuto|TIGRE=Gato grande con rayas|ABEJA=Hace miel
+W COHETE=Vuela al espacio|ESCUELA=Allí se aprende|DELFÍN=Listo, vive en el mar|CONEJO=Tiene orejas largas|PARAGUAS=Protege de la lluvia|JIRAFA=De cuello muy largo|BALLENA=Enorme, en el océano|TORTUGA=Lleva su casa a cuestas
+Y MA-RI-PO-SA|MAN-ZA-NA|TO-MA-TE|CA-BA-LLO|CO-NE-JO|PE-LO-TA|ES-CUE-LA|VA-CA|CA-MI-SA|ZA-PA-TO|TE-LÉ-FO-NO|JI-RA-FA|PA-TA-TA|LU-NA
+S El gato duerme|Papá lee un libro|Mamá cocina una sopa|El sol brilla mucho|Los niños juegan juntos|El pájaro canta bien|El perro corre rápido
+S El gato duerme en el sofá|Vamos a la escuela por la mañana|Los pájaros vuelan hacia el sur|La abuela hace pasteles muy ricos|Me gusta leer libros interesantes|Los niños montan en trineo|Mi hermano juega al fútbol
+G El gato _ leche .|bebe|lee,vuela,canta|Los pájaros _ al sur .|vuelan|nadan,duermen,leen|Mamá _ una sopa .|cocina|dibuja,vuela,lee|Los peces _ en el río .|nadan|vuelan,corren,cantan|Las abejas hacen _ .|miel|leche,nieve,piedras|La vaca da _ .|leche|miel,lana,huevos|En verano hace _ .|calor|frío,nieve,hielo|De noche se ven _ .|estrellas|flores,peces,nubes|Dibujo con un _ .|lápiz|tenedor,plato,zapato|La ardilla come _ .|nueces|huesos,piedras,nieve
+#de
+V ГЛАСНЫЕ|A,E,I,O,U,Ä|СОГЛАСНЫЕ|B,K,M,R,S,T
+P ABDEFGHIKLMNORSTUWZ
+X TA MI RO LU PE
+L KATZ_:E:AIOU FI_CH:S:RLTK MON_:D:TLKR BAU_:M:TSRL SONN_:E:AIOU BRO_:T:DLKM VOGE_:L:RTKM M_LCH:I:AEOU
+L SCHU_E:L:RTKB BLU_E:M:TRKG APF_L:E:AIOU TI_ER:G:LRTM LÖ_E:W:FTRL WASSE_:R:LNTK H_SE:A:IEUÄ STER_:N:LTRK
+L SCHM_TTERLING:E:ÄAIO FAHR_AD:R:LTGB REGENSCH_RM:I:EÜAO ELE_ANT:F:VPWT SCHNEE_ANN:M:RTKB BIBLIOTHE_:K:GCTP KRO_ODIL:K:GCTP GEB_RTSTAG:U:OAEI
+W HUND=Bester Freund des Menschen|KATZE=Sagt miau|SONNE=Scheint am Himmel|MOND=Leuchtet nachts|FISCH=Schwimmt im Fluss|BIENE=Macht Honig|MILCH=Weiß und lecker|BALL=Man tritt ihn
+W APFEL=Eine runde Frucht|PFERD=Es wiehert|TIGER=Große Katze mit Streifen|SCHNEE=Weiß und kalt|BROT=Aus Mehl gebacken|UHR=Zeigt die Zeit|FUCHS=Rot und schlau|HASE=Hat lange Ohren
+W RAKETE=Fliegt ins All|SCHULE=Dort lernt man|BLUME=Wächst im Garten|DELFIN=Klug, lebt im Meer|GIRAFFE=Hat einen langen Hals|PINGUIN=Ein Vogel, der nicht fliegt|ZITRONE=Gelb und sauer|SCHIFF=Fährt übers Meer
+Y BLU-ME|TO-MA-TE|BA-NA-NE|SCHU-LE|RA-KE-TE|KA-ME-RA|ZI-TRO-NE|NA-SE|GI-RAF-FE|PA-PA-GEI|SCHO-KO-LA-DE|LI-MO-NA-DE|HA-SE|TE-LE-FON
+S Die Katze schläft|Papa liest ein Buch|Mama kocht eine Suppe|Die Sonne scheint hell|Der Vogel singt schön|Kinder spielen gern draußen|Der Hund rennt schnell
+S Die Katze schläft auf dem Sofa|Wir gehen morgens in die Schule|Im Herbst fliegen Vögel nach Süden|Oma backt sehr leckeren Kuchen|Im Winter fahren Kinder Schlitten|Ich lese gern spannende Bücher|Mein Bruder spielt nachmittags Fußball
+G Die Katze _ Milch .|trinkt|liest,fliegt,singt|Vögel _ nach Süden .|fliegen|schwimmen,kriechen,schlafen|Mama _ eine Suppe .|kocht|malt,fliegt,liest|Fische _ im Fluss .|schwimmen|fliegen,rennen,singen|Bienen machen _ .|Honig|Milch,Schnee,Steine|Die Kuh gibt _ .|Milch|Honig,Wolle,Eier|Im Sommer ist es _ .|heiß|kalt,eisig,dunkel|Nachts sieht man _ .|Sterne|Gras,Regenbogen,Fische|Ich male mit einem _ .|Pinsel|Löffel,Ball,Schuh|Das Eichhörnchen frisst _ .|Nüsse|Knochen,Steine,Schnee
+#fr
+V ГЛАСНЫЕ|A,E,I,O,U,É|СОГЛАСНЫЕ|B,L,M,R,S,T
+P ABCDEFGILMNOPRSTUV
+X TO MI RA LU PE
+L CHA_:T:BCGD LUN_:E:AIOU SOLEI_:L:RTSM ARB_E:R:LTSN FL_UR:E:AIOU POI_SON:S:RTLM LAPI_:N:RTLM POM_E:M:TLRS
+L CHEV_L:A:EIOU _COLE:É:AIOU MAIS_N:O:AEIU TI_RE:G:TLMN VOIT_RE:U:OAEI OISEA_:U:OXTI ÉTOI_E:L:RTSN FROM_GE:A:EIOU
+L PAPI_LON:L:RTSN ÉLÉ_HANT:P:FTBL PARAPL_IE:U:OAEI BI_LIOTHÈQUE:B:VPTD DINOSA_RE:U:OEIA _IPPOPOTAME:H:JGTR CHOCO_AT:L:RTSN ORDINA_EUR:T:DLSR
+W CHAT=Il dit miaou|CHIEN=Le meilleur ami de l’homme|SOLEIL=Il brille dans le ciel|LUNE=Elle brille la nuit|LAIT=Blanc et bon|PAIN=On le fait avec de la farine|OURS=Il aime le miel|LOUP=Il hurle dans la forêt
+W POMME=Un fruit rond|CHEVAL=Il galope et hennit|TIGRE=Un gros chat rayé|NEIGE=Blanche et froide|MONTRE=Elle donne l’heure|RENARD=Roux et rusé|LAPIN=Il a de longues oreilles|TRAIN=Il roule sur des rails
+W FUSÉE=Elle vole dans l’espace|ÉCOLE=On y apprend|DAUPHIN=Malin, il vit en mer|GIRAFE=Son cou est très long|BALEINE=Énorme, dans l’océan|TORTUE=Elle porte sa maison|CITRON=Jaune et acide|BATEAU=Il va sur la mer
+Y LA-PIN|TO-MA-TE|BA-NA-NE|CHO-CO-LAT|PA-PIL-LON|É-LÉ-PHANT|GI-RA-FE|TÉ-LÉ-PHONE|MOU-TON|PAN-TA-LON|BA-TEAU|CI-TRON|A-NI-MAL|DI-NO-SAU-RE
+S Le chat dort|Papa lit un livre|Maman prépare une soupe|Le soleil brille fort|Les enfants jouent ensemble|Un oiseau chante bien|Le chien court vite
+S Le chat dort sur le canapé|Nous allons à l’école le matin|Les oiseaux volent vers le sud|Mamie fait de très bons gâteaux|Les enfants font de la luge|J’aime lire des livres passionnants|Mon frère joue au football
+G Le chat _ du lait .|boit|lit,vole,chante|Les oiseaux _ vers le sud .|volent|nagent,rampent,dorment|Maman _ une soupe .|prépare|dessine,lit,chante|Les poissons _ dans la rivière .|nagent|volent,courent,chantent|Les abeilles font du _ .|miel|lait,sable,verre|La vache donne du _ .|lait|miel,sable,bois|En été, il fait _ .|chaud|froid,glacial,nuit|La nuit, on voit des _ .|étoiles|poissons,fleurs,pommes|Je dessine avec un _ .|crayon|ballon,chapeau,gâteau|L’écureuil mange des _ .|noisettes|pierres,chaussures,livres
+#uz
+V ГЛАСНЫЕ|A,E,I,O,U,O‘|СОГЛАСНЫЕ|B,K,M,R,S,T
+P ABDEGHIKLMNOPQRSTUXYZ
+X TA MI RU LO BE
+L BAL_Q:I:AOUE QUYO_:N:RLTK MUSHU_:K:RLTN OLM_:A:IOUE KITO_:B:PTRL GU_:L:RTKM OSMO_:N:RLTK YULDU_:Z:RLTK
+L MAKTA_:B:PTRL DARAX_:T:LRKM KAPALA_:K:RLTN ARSLO_:N:RLTK TA_VUZ:R:LTNK SABZ_:I:AOUE MASHIN_:A:IOUE BAHO_:R:LTNK
+L TELEF_N:O:AEIU KUTUBXON_:A:IOUE TOSHB_QA:A:IOUE SAMOLY_T:O:AEIU SHOKOL_D:A:EIOU VELOSI_ED:P:BTDL KOMPYUT_R:E:AIOU MANDA_IN:R:LTNK
+W MUSHUK=Miyovlaydi|IT=Odamning do‘sti|QUYOSH=Osmonda porlaydi|OY=Kechasi porlaydi|BALIQ=Suvda suzadi|SUT=Oq ichimlik|ARI=Asal yig‘adi|KITOB=Uni o‘qiydilar
+W OLMA=Dumaloq meva|OT=Chopadi va kishnaydi|TULKI=Malla va ayyor|QOR=Oq va sovuq|NON=Undan yopiladi|SOAT=Vaqtni ko‘rsatadi|POYEZD=Relsda yuradi|QUYON=Uzun quloqli
+W RAKETA=Kosmosga uchadi|MAKTAB=U yerda o‘qiydilar|DELFIN=Dengizda yashaydi, aqlli|KAPALAK=Rangli qanotlari bor|SOYABON=Yomg‘irdan saqlaydi|PINGVIN=Ucholmaydigan qush|TOSHBAQA=Uyini orqasida ko‘taradi|FIL=Xartumi bor
+Y OL-MA|MAK-TAB|KA-PA-LAK|TOSH-BA-QA|BA-NAN|MA-SHI-NA|KAR-TOSH-KA|PO-MI-DOR|TE-LE-FON|SA-MO-LYOT|TUL-KI|QUYOSH-LI|DAF-TAR|BO-DOM
+S Mushuk sut ichyapti|Dadam kitob o‘qiyapti|Oyim osh pishiryapti|Quyosh yorqin porlaydi|Bolalar uyda o‘ynayapti|Qush yaxshi sayrayapti|It tez yuguradi
+S Mushuk divan ustida uxlayapti|Biz har kuni maktabga boramiz|Kuzda qushlar janubga uchadi|Buvim juda mazali somsa pishiradi|Qishda bolalar chana uchadi|Men qiziqarli kitoblarni yaxshi ko‘raman|Akam maktabdan keyin futbol o‘ynaydi
+G Mushuk sut _ .|ichadi|o‘qiydi,uchadi,yozadi|Qushlar janubga _ .|uchadi|suzadi,sudraladi,uxlaydi|Oyim sho‘rva _ .|pishiradi|chizadi,uchadi,o‘qiydi|Baliq daryoda _ .|suzadi|uchadi,yuguradi,o‘qiydi|Ari _ yig‘adi.|asal|sut,qor,tosh|Sigir _ beradi.|sut|asal,jun,tuxum|Yozda havo juda _ .|issiq|sovuq,qorli,qorong‘i|Tunda osmonda _ porlaydi.|yulduzlar|o‘tlar,gullar,baliqlar|Men _ rasm chizaman.|qalamda|qoshiqda,koptokda,shapkada|Olmaxon _ yeydi.|yong‘oq|suyak,tosh,qor
+#kk
+V ГЛАСНЫЕ|А,Ә,О,Ө,Ұ,І|СОГЛАСНЫЕ|Б,К,М,Р,С,Т
+P АӘБДЕЖКҚЛМНОӨПРСТҰШЫІ
+X ТА МЫ РУ ЛО БЕ
+L БАЛЫ_:Қ:РЛТН ҚОЯ_:Н:РЛТҚ МЫСЫ_:Қ:РЛТН АЛМ_:А:ЫОҰЕ КІТА_:П:РТЛН ГҮ_:Л:РТҚН АСПА_:Н:РЛТҚ ЖҰЛДЫ_:З:РЛТҚ
+L МЕКТ_П:Е:АОЫҰ КӨБЕЛЕ_:К:РЛТН АРЫСТА_:Н:РЛТҚ ҚАРБ_З:Ы:АОҰЕ СӘБ_З:І:АОҰЫ КӨЛІ_:К:РЛТН КӨКТ_М:Е:АОЫҰ АҒА_:Ш:РЛТН
+L КІТАПХАН_:А:ЫОҰЕ ТАСБАҚ_:А:ЫОҰЕ ОҚУШ_:Ы:АОҰЕ ДОСТ_Қ:Ы:АОҰЕ МҰҒАЛІ_:М:РЛТН КЕМПІРҚОС_Қ:А:ЫОҰЕ ТІКҰША_:Қ:РЛТН ШАНАҒ_:А:ЫОҰЕ
+W МЫСЫҚ=Мияулайды|ИТ=Адамның досы|КҮН=Аспанда жарқырайды|АЙ=Түнде жарқырайды|БАЛЫҚ=Суда жүзеді|СҮТ=Ақ сусын|АРА=Бал жинайды|КІТАП=Оны оқиды
+W АЛМА=Дөңгелек жеміс|ЖЫЛҚЫ=Шабады әрі кісінейді|ТҮЛКІ=Жирен әрі қу|ҚАР=Ақ әрі суық|НАН=Ұннан пісіреді|САҒАТ=Уақытты көрсетеді|ҚОЯН=Құлағы ұзын|ПОЙЫЗ=Рельспен жүреді
+W ҰШАҚ=Аспанда ұшады|МЕКТЕП=Онда оқиды|КӨБЕЛЕК=Қанаты түрлі түсті|ҚОЛШАТЫР=Жаңбырдан қорғайды|ТАСБАҚА=Үйін арқалап жүреді|КЕРІК=Мойны өте ұзын|АРЫСТАН=Аңдардың патшасы|АҚҚАЛА=Мұрны сәбізден
+Y АЛ-МА|МЕК-ТЕП|КӨ-БЕ-ЛЕК|ТАС-БА-ҚА|БА-ЛА-ЛАР|А-РЫС-ТАН|ДОС-ТЫҚ|ҚОЛ-ШАТЫР|ДӘП-ТЕР|ҚА-ЛА-ША|СӘ-БІЗ|ҚА-РЫН-ДАШ|КІ-ТАП|ТҮЛ-КІ
+S Мысық сүт ішіп отыр|Әкем кітап оқып отыр|Анам сорпа пісірді|Күн жарық шашады|Балалар үйде ойнайды|Құс әдемі сайрайды|Күшік жылдам жүгіреді
+S Мысық диван үстінде ұйықтап жатыр|Біз күнде мектепке барамыз|Күзде құстар оңтүстікке ұшады|Әжем өте дәмді бауырсақ пісіреді|Қыста балалар шана тебеді|Мен қызықты кітаптарды жақсы көремін|Ағам сабақтан кейін доп ойнайды
+G Мысық сүт _ .|ішеді|оқиды,ұшады,жазады|Құстар оңтүстікке _ .|ұшады|жүзеді,оқиды,ұйықтайды|Анам сорпа _ .|пісіреді|салады,ұшады,оқиды|Балық өзенде _ .|жүзеді|ұшады,жүгіреді,оқиды|Ара _ жинайды.|бал|сүт,қар,тас|Сиыр _ береді.|сүт|бал,жүн,жұмыртқа|Жазда күн өте _ .|ыстық|суық,қарлы,қараңғы|Түнде аспанда _ жарқырайды.|жұлдыздар|шөптер,гүлдер,балықтар|Мен _ сурет саламын.|қарындашпен|қасықпен,доппен,бөрікпен|Тиін _ жейді.|жаңғақ|сүйек,тас,қар
