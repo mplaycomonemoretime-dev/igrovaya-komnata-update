@@ -1,4 +1,6 @@
-# Игровая комната · 1.0.84 для Windows
+# Игровая комната · 1.0.85 для Windows
+
+**Обновление 1.0.85** — Игра сама подбирает чёткость под видеокарту и на слабых компьютерах просит Windows включить мощную; переводы исправлены, игры со словами — на языке игрока. [Архив 1.0.85](https://raw.githubusercontent.com/mplaycomonemoretime-dev/igrovaya-komnata-update/main/Encore-1.0.85.zip).
 
 **Обновление 1.0.84** — 10 языков (кнопка вверху справа), автокалибровка сама открывает шторку, «Бей посуду!» в новой графике. [Архив 1.0.84](https://raw.githubusercontent.com/mplaycomonemoretime-dev/igrovaya-komnata-update/main/Encore-1.0.84.zip).
 
